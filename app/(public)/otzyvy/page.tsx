@@ -7,7 +7,7 @@ import { Stars } from "@/components/Stars";
 import { getPublishedReviews, statsOf } from "@/lib/reviews";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Отзывы клиентов", description: "Отзывы клиентов об уборке снега, очистке крыш и вывозе снега. Можно оставить свой отзыв.", alternates: { canonical: "/otzyvy" } };
+export const metadata: Metadata = { title: "Отзывы клиентов", description: "Отзывы клиентов об уборке снега, парковок и территорий и вывозе снега. Можно оставить свой отзыв.", alternates: { canonical: "/otzyvy" } };
 
 export default async function ReviewsPage() {
   const { reviews, demo } = await getPublishedReviews();

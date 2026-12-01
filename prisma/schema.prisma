@@ -164,7 +164,7 @@ model SiteSettings {
   metrikaId     String?
   tgChatId      String?
   heroTitle     String  @default("Уборка снега в Москве и Московской области")
-  heroText      String  @default("Уборка территорий, очистка крыш, парковок и проездов, механизированная уборка и вывоз снега для частных клиентов и организаций.")
+  heroText      String  @default("Уборка территорий, парковок и проездов, механизированная уборка и вывоз снега для частных клиентов и организаций.")
 }
 
 model AdminUser {

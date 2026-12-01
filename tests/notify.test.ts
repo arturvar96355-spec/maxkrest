@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-const lead = { id: "l1", number: 5, name: "Иван", phone: "+79001234567", services: ["roof"], city: "Москва", street: "Тверская 1", notifyState: "PENDING", notifyAttempts: 0 };
+const lead = { id: "l1", number: 5, name: "Иван", phone: "+79001234567", services: ["parking"], city: "Москва", street: "Тверская 1", notifyState: "PENDING", notifyAttempts: 0 };
 const update = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: {

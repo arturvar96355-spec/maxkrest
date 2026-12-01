@@ -21,6 +21,10 @@ const CTA = { title: "Нужна другая задача?", text: "Опиши�
  *  d — спокойный список строками.
  */
 export function ServicesSection({ services, variant }: { services: Sv[]; variant: ServiceVariant }) {
+  // Плитка-призыв заполняет остаток последнего ряда, чтобы в сетке не было пустых клеток (число услуг может меняться)
+  const rest = services.length % 4;
+  const lgSpan = rest === 0 ? 1 : 4 - rest;
+  const ctaSpan = `${services.length % 2 === 0 ? "sm:col-span-2" : "sm:col-span-1"} ${["", "lg:col-span-1", "lg:col-span-2", "lg:col-span-3", "lg:col-span-4"][lgSpan]}`;
   const head = (dark: boolean, n: string) => (
     <div data-reveal>
       <p className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-[.14em] text-ice"><span className="tabular-nums">{n}</span><span aria-hidden className="h-px w-10 bg-ice/60" />Что мы делаем</p>
@@ -68,7 +72,7 @@ export function ServicesSection({ services, variant }: { services: Sv[]; variant
                   <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#4d94ff]">Подробнее <Arrow /></span>
                 </SpotlightCard>
               ))}
-              <SpotlightCard href="/zayavka" className="group flex flex-col justify-between rounded-2xl border border-dashed border-white/25 p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/70">
+              <SpotlightCard href="/zayavka" className={`group flex flex-col justify-between rounded-2xl border border-dashed border-white/25 p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/70 ${ctaSpan}`}>
                 <div>
                   <h3 className="font-semibold">{CTA.title}</h3>
                   <p className="mt-2 text-sm text-slate-300">{CTA.text}</p>
@@ -96,7 +100,7 @@ export function ServicesSection({ services, variant }: { services: Sv[]; variant
                 <span className="relative mt-5 inline-flex items-center gap-1 text-sm font-semibold text-ice transition-colors duration-300 group-hover:text-white">Подробнее <Arrow /></span>
               </Link>
             ))}
-            <Link href="/zayavka" data-reveal className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-ice-50/60 p-6 transition-shadow duration-300 hover:shadow-xl">
+            <Link href="/zayavka" data-reveal className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-ice-50/60 p-6 transition-shadow duration-300 hover:shadow-xl ${ctaSpan}`}>
               <span aria-hidden className="absolute inset-0 translate-y-full bg-navy transition-transform duration-500 ease-out group-hover:translate-y-0" />
               <div className="relative">
                 <h3 className="font-semibold text-navy transition-colors duration-300 group-hover:text-white">{CTA.title}</h3>
@@ -123,7 +127,7 @@ export function ServicesSection({ services, variant }: { services: Sv[]; variant
               <span className="t-link mt-5 inline-flex items-center gap-1 text-sm font-semibold">Подробнее <Arrow /></span>
             </SpotlightCard>
           ))}
-          <SpotlightCard href="/zayavka" className="tile group flex flex-col justify-between rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <SpotlightCard href="/zayavka" className={`tile group flex flex-col justify-between rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl ${ctaSpan}`}>
             <div>
               <h3 className="t-title font-semibold">{CTA.title}</h3>
               <p className="t-text mt-2 text-sm">{CTA.text}</p>

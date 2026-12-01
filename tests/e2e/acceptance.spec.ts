@@ -8,7 +8,7 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? "admin@example.com";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "testpassword123";
 
 test("страницы услуг и публичные разделы открываются", async ({ page }) => {
-  for (const p of ["/", "/uslugi", "/uslugi/ochistka-krysh", "/kontakty", "/politika-konfidencialnosti"]) {
+  for (const p of ["/", "/uslugi", "/uslugi/uborka-parkovok", "/kontakty", "/politika-konfidencialnosti"]) {
     const r = await page.goto(p);
     expect(r?.status(), p).toBe(200);
   }
@@ -16,10 +16,10 @@ test("страницы услуг и публичные разделы откр�
 });
 
 test("форма показывает только релевантные поля", async ({ page }) => {
-  await page.goto("/zayavka?service=roof");
+  await page.goto("/zayavka?service=parking");
   await page.getByRole("button", { name: "Далее" }).click();
-  await expect(page.getByLabel("Тип крыши")).toBeVisible();
-  await expect(page.getByLabel(/Количество парковочных/)).toHaveCount(0);
+  await expect(page.getByLabel("Тип", { exact: true })).toBeVisible();
+  await expect(page.getByLabel(/Объём снега|Ориентировочный объём/)).toHaveCount(0);
 });
 
 test("валидация: телефон и согласие", async ({ page }) => {
@@ -164,7 +164,7 @@ test("на первом экране есть кнопки «Оставить з
 
 test("в подвале и мобильном меню есть ссылки на все услуги", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("footer").getByRole("link", { name: "Очистка крыш от снега и наледи" })).toBeVisible();
+  await expect(page.locator("footer").getByRole("link", { name: "Уборка парковок и проездов" })).toBeVisible();
   await page.getByRole("button", { name: "Открыть меню" }).click();
   await expect(page.locator("#mobile-menu").getByRole("link", { name: "Вывоз снега" })).toBeVisible();
 });
@@ -224,7 +224,7 @@ test("отзыв: без согласия отправить нельзя", asyn
 test("в «Услугах» на главной нет единственной выделенной плитки: синие и белые чередуются", async ({ page }) => {
   await page.goto("/");
   const tones = await page.$$eval(".tiles .tile", (els) => els.map((e) => getComputedStyle(e).backgroundColor));
-  expect(tones.length).toBeGreaterThanOrEqual(8);
+  expect(tones.length).toBeGreaterThanOrEqual(7); // 6 услуг + плитка «другая задача»
   const dark = tones.filter((c) => c !== "rgb(255, 255, 255)").length;
   expect(dark).toBeGreaterThanOrEqual(3);          // не одна синяя
   expect(dark).toBeLessThanOrEqual(tones.length - 3); // и не все

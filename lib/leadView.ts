@@ -32,6 +32,6 @@ export function paramRows(params: unknown): { service: string; label: string; va
 /** Краткая сводка для таблицы: площадь и основные параметры. */
 export function paramsSummary(params: unknown): string {
   const rows = paramRows(params);
-  const pick = rows.filter((r) => /площад|объ[её]м|парковоч|Тип крыши|Способ/i.test(r.label));
+  const pick = rows.filter((r) => /площад|объ[её]м|парковоч|Способ/i.test(r.label));
   return (pick.length ? pick : rows).slice(0, 3).map((r) => `${r.label}: ${r.value}`).join("; ");
 }

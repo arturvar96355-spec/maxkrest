@@ -16,7 +16,6 @@ export type FieldDef = {
 export type FormKey =
   | "private"
   | "commercial"
-  | "roof"
   | "parking"
   | "mechanized"
   | "removal"
@@ -26,7 +25,6 @@ export type FormKey =
 export const SERVICE_CHOICES: { key: FormKey; label: string }[] = [
   { key: "private", label: "Уборка снега на частной территории" },
   { key: "commercial", label: "Уборка коммерческой территории" },
-  { key: "roof", label: "Очистка крыши от снега и наледи" },
   { key: "parking", label: "Уборка парковки или проезда" },
   { key: "mechanized", label: "Механизированная уборка" },
   { key: "removal", label: "Вывоз снега" },
@@ -37,15 +35,6 @@ export const SERVICE_CHOICES: { key: FormKey; label: string }[] = [
 const territoryTypes = ["Частный участок", "Двор жилого дома", "Коммерческая территория", "Предприятие", "Склад", "Другое"];
 
 export const FIELDS: Record<FormKey, FieldDef[]> = {
-  roof: [
-    { name: "roofType", label: "Тип крыши", type: "select", options: ["Плоская", "Скатная", "Мансардная", "Другая", "Не знаю"] },
-    { name: "roofArea", label: "Примерная площадь крыши", type: "number", unit: "м²", unknownOption: true },
-    { name: "buildingHeight", label: "Высота здания", type: "select", options: ["До 5 м", "5–10 м", "10–20 м", "Более 20 м", "Не знаю"] },
-    { name: "floors", label: "Количество этажей", type: "number" },
-    { name: "objectType", label: "Тип объекта", type: "select", options: ["Частный дом", "Многоквартирный дом", "Офис", "Торговый объект", "Склад", "Производство", "Другое"] },
-    { name: "roofWork", label: "Что требуется", type: "select", options: ["Уборка снега", "Удаление наледи", "Удаление сосулек", "Комплексная очистка", "Другое"] },
-    { name: "needRemoval", label: "Нужен ли вывоз снега", type: "select", options: ["Да", "Нет", "Требуется консультация"] },
-  ],
   private: [
     { name: "objectType", label: "Тип объекта", type: "select", options: territoryTypes },
     { name: "area", label: "Примерная площадь территории", type: "number", unit: "м²", unknownOption: true },
@@ -95,4 +84,7 @@ export function fieldsFor(services: FormKey[]): { service: FormKey; fields: Fiel
   return services.map((s) => ({ service: s, fields: FIELDS[s] }));
 }
 
-export const serviceLabel = (k: string) => SERVICE_CHOICES.find((s) => s.key === k)?.label ?? k;
+// Услуги, снятые с сайта: нужны только для отображения старых заявок и отзывов в админке
+const LEGACY_LABELS: Record<string, string> = { roof: "Очистка крыш (услуга снята с сайта)" };
+
+export const serviceLabel = (k: string) => SERVICE_CHOICES.find((s) => s.key === k)?.label ?? LEGACY_LABELS[k] ?? k;

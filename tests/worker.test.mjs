@@ -31,7 +31,7 @@ beforeEach(() => {
       const secretOk = init.headers?.["x-pull-secret"] === "PS";
       if (!secretOk) return new Response("{}", { status: 403 });
       if (!VALID.has(token)) return new Response("{}", { status: 404 });
-      return new Response(JSON.stringify({ ok: true, name: "Иван", contact: "+7 (900) 123-45-67", project: "roof", message: "Нужно срочно", quiz: "Адрес: Москва, Тверская 1" }), { status: 200 });
+      return new Response(JSON.stringify({ ok: true, name: "Иван", contact: "+7 (900) 123-45-67", project: "parking", message: "Нужно срочно", quiz: "Адрес: Москва, Тверская 1" }), { status: 200 });
     }
     throw new Error("неожиданный запрос " + u);
   });
@@ -44,23 +44,23 @@ const to = (m) => calls.filter((c) => c.method === m);
 
 describe("бот-посредник", () => {
   it("1) /start <услуга> без согласия → просит согласие, тему не создаёт", async () => {
-    await send(client("/start roof"));
+    await send(client("/start parking"));
     expect(to("createForumTopic")).toHaveLength(0);
     const m = to("sendMessage")[0].body;
     expect(m.chat_id).toBe(777);
     expect(JSON.stringify(m.reply_markup)).toContain("agree");
     expect(JSON.stringify(m.reply_markup)).toContain("https://site.test/soglasie");
-    expect(kv.m.get("p:777")).toBe("roof");
+    expect(kv.m.get("p:777")).toBe("parking");
   });
 
   it("2) «Согласен(на)» → тема и «Выбранная на сайте услуга»", async () => {
-    await send(client("/start roof"));
+    await send(client("/start parking"));
     calls.length = 0;
     await send({ callback_query: { id: "cb1", data: "agree", from: { id: 777, first_name: "Анна" }, message: { chat: { id: 777 } } } });
     expect(to("answerCallbackQuery")).toHaveLength(1);
     expect(to("createForumTopic")).toHaveLength(1);
     const inGroup = to("sendMessage").filter((c) => c.body.chat_id === GROUP).map((c) => c.body.text);
-    expect(inGroup.some((t) => t.includes("Выбранная на сайте услуга: Очистка крыши"))).toBe(true);
+    expect(inGroup.some((t) => t.includes("Выбранная на сайте услуга: Уборка парковки или проезда"))).toBe(true);
     expect(to("sendMessage").some((c) => c.body.chat_id === 777 && c.body.text.includes("Вы выбрали услугу"))).toBe(true);
     expect(kv.m.has("a:777")).toBe(true);
   });
@@ -70,7 +70,7 @@ describe("бот-посредник", () => {
     expect(to("createForumTopic")).toHaveLength(1);
     const card = to("sendMessage").find((c) => c.body.chat_id === GROUP && c.body.text.includes("Заявка с сайта")).body;
     expect(card.message_thread_id).toBe(101);
-    for (const part of ["Имя: Иван", "Контакт: +7 (900) 123-45-67", "Услуга: Очистка крыши", "Детали: Адрес: Москва, Тверская 1", "Комментарий: Нужно срочно"]) expect(card.text).toContain(part);
+    for (const part of ["Имя: Иван", "Контакт: +7 (900) 123-45-67", "Услуга: Уборка парковки или проезда", "Детали: Адрес: Москва, Тверская 1", "Комментарий: Нужно срочно"]) expect(card.text).toContain(part);
     expect(to("sendMessage").some((c) => c.body.chat_id === 777 && c.body.text.includes("Заявка получена"))).toBe(true);
     expect(kv.m.has("a:777")).toBe(true); // согласие дано на сайте — повторно не просим
     expect(to("sendMessage").some((c) => JSON.stringify(c.body).includes("agree"))).toBe(false);
@@ -116,9 +116,9 @@ describe("бот-посредник", () => {
   });
 
   it("7) /hook без секретного заголовка → 403, обработка не запускается", async () => {
-    const r1 = await send(client("/start roof"), {});
+    const r1 = await send(client("/start parking"), {});
     expect(r1.status).toBe(403);
-    const r2 = await send(client("/start roof"), { "X-Telegram-Bot-Api-Secret-Token": "wrong" });
+    const r2 = await send(client("/start parking"), { "X-Telegram-Bot-Api-Secret-Token": "wrong" });
     expect(r2.status).toBe(403);
     expect(calls).toHaveLength(0);
   });

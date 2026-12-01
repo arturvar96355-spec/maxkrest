@@ -2,7 +2,7 @@
  * Тёмные векторные сцены-«фоны» (не фотографии): силуэты в сине-стальной гамме с тёплыми огоньками окон.
  * Для услуги с загруженным фото вместо сцены используется фото (см. PageHero).
  */
-export type SceneKind = "private" | "commercial" | "roof" | "parking" | "mechanized" | "removal" | "complex" | "other";
+export type SceneKind = "private" | "commercial" | "parking" | "mechanized" | "removal" | "complex" | "other";
 
 const FAR = "#0f2c55";
 const MID = "#0b2249";
@@ -125,41 +125,16 @@ function Truck() {
   );
 }
 
-function Roof() {
-  const ic = Array.from({ length: 30 }, (_, i) => 26 + i * 48 + ((i * 13) % 17));
-  return (
-    <g>
-      {/* здание с плоской кровлей */}
-      <rect x="0" y="352" width="1440" height="118" fill={MID} />
-      <rect x="0" y="352" width="1440" height="2" fill={RIM} opacity=".5" />
-      {Array.from({ length: 28 }).map((_, c) => (c % 3 === 1 ? <rect key={c} x={28 + c * 51} y="392" width="26" height="36" fill={WIN} opacity=".5" /> : null))}
-      {/* снежная шапка и карниз */}
-      <path d="M-10 352V322Q60 296 140 314T300 308T460 316T620 300T780 314T940 304T1100 316T1260 302T1450 318V352Z" fill="#dbe8f7" opacity=".82" />
-      <path d="M-10 330Q60 304 140 320T300 316T460 322T620 308T780 320T940 312T1100 322T1260 310T1450 326V318Q1260 294 1100 308T780 304T460 308T140 306T-10 316Z" fill="#f2f7fd" opacity=".6" />
-      {/* сосульки */}
-      {ic.map((x, i) => {
-        const h = 22 + ((i * 7) % 5) * 11;
-        return <polygon key={x} className={i % 4 === 0 ? "drip" : undefined} style={{ animationDelay: `${(i % 5) * 0.6}s` }} points={`${x - 7},350 ${x + 7},350 ${x},${350 + h}`} fill="#cfe0f5" opacity=".75" />;
-      })}
-      {/* оборудование на кровле */}
-      <rect x="980" y="262" width="62" height="42" fill={NEAR} />
-      <rect x="974" y="256" width="74" height="9" fill="#dbe8f7" opacity=".75" />
-      <rect x="300" y="276" width="6" height="40" fill={NEAR} /><rect x="286" y="288" width="34" height="3" fill={NEAR} /><rect x="290" y="298" width="26" height="3" fill={NEAR} />
-    </g>
-  );
-}
-
 export function Scene({ kind = "other", className = "" }: { kind?: SceneKind | string; className?: string }) {
-  const k = (["private", "commercial", "roof", "parking", "mechanized", "removal", "complex", "other"].includes(kind) ? kind : "other") as SceneKind;
+  const k = (["private", "commercial", "parking", "mechanized", "removal", "complex", "other"].includes(kind) ? kind : "other") as SceneKind;
   return (
     <svg aria-hidden viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" className={`absolute inset-0 h-full w-full ${className}`}>
       <defs>
         <linearGradient id="gGround" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#a8c3e6" stopOpacity=".38" /><stop offset="1" stopColor="#5f86bc" stopOpacity=".22" /></linearGradient>
       </defs>
-      {k !== "roof" && <Towers items={[[40, 90, 150], [150, 70, 210], [240, 110, 120], [380, 80, 170], [900, 90, 190], [1010, 120, 140], [1160, 70, 230], [1250, 100, 160], [1370, 80, 120]]} fill={FAR} y={470} win={false} />}
+      {<Towers items={[[40, 90, 150], [150, 70, 210], [240, 110, 120], [380, 80, 170], [900, 90, 190], [1010, 120, 140], [1160, 70, 230], [1250, 100, 160], [1370, 80, 120]]} fill={FAR} y={470} win={false} />}
       {(k === "commercial" || k === "complex" || k === "other") && <Towers items={[[120, 140, 250], [300, 100, 190], [450, 120, 300], [980, 130, 260], [1140, 110, 200], [1280, 150, 280]]} fill={MID} />}
       {k === "private" && (<><Fir x={120} h={150} /><Fir x={190} h={110} /><House x={330} /><House x={720} w={260} h={130} roofH={90} /><Fir x={1100} h={160} /><Fir x={1180} h={120} /><Fir x={1260} h={150} /></>)}
-      {k === "roof" && <><Towers items={[[40, 110, 180], [180, 90, 140], [1180, 100, 200], [1300, 110, 150]]} fill={FAR} win={false} /><Roof /></>}
       {k === "parking" && (<><Lamp x={260} /><Lamp x={900} /><Car x={420} /><Car x={650} c="#0c2f5f" /><Car x={1060} /><g transform="translate(1330 470)"><rect x="-2" y="-170" width="5" height="170" fill={NEAR} /><rect x="-30" y="-215" width="60" height="50" rx="6" fill="#143868" stroke={RIM} /><text x="0" y="-178" textAnchor="middle" fontSize="38" fontWeight="700" fill="#dbe8f7" fontFamily="system-ui,sans-serif">P</text></g></>)}
       {k === "mechanized" && (<><Fir x={100} h={130} fill={MID} /><Fir x={1330} h={140} fill={MID} /><Tractor /></>)}
       {k === "removal" && (<><Towers items={[[60, 200, 110], [1100, 240, 120]]} fill={NEAR} /><Truck /></>)}

@@ -7,7 +7,7 @@ const DEMO_SETTINGS: SiteSettings = {
   id: 1, companyName: "Royal Snow", logoText: "Royal Snow", logoUrl: null, phone: "+7 (991) 959-89-85", extraPhones: [], email: null, address: null,
   telegramUrl: null, whatsappUrl: null, region: "Москва и Московская область", metrikaId: null, tgChatId: null,
   heroTitle: "Уборка снега в Москве и Московской области",
-  heroText: "Уборка территорий, очистка крыш, парковок и проездов, механизированная уборка и вывоз снега для частных клиентов и организаций.",
+  heroText: "Уборка территорий, парковок и проездов, механизированная уборка и вывоз снега для частных клиентов и организаций.",
 };
 
 export const getSettings = cache(async (): Promise<SiteSettings> => {

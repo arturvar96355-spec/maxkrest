@@ -6,7 +6,7 @@ import { FIELDS, SERVICE_CHOICES } from "@/lib/serviceFields";
 import { buildMessage } from "@/lib/telegram";
 
 const base = {
-  services: ["roof"], params: {}, name: "Иван", phone: "+7 (900) 123-45-67", consent: true as const,
+  services: ["parking"], params: {}, name: "Иван", phone: "+7 (900) 123-45-67", consent: true as const,
   idempotencyKey: "abcdefgh12", startedAt: 1,
 };
 
@@ -36,11 +36,11 @@ describe("leadSchema", () => {
 
 describe("sanitizeParams", () => {
   it("оставляет только поля выбранных услуг и валидные значения", () => {
-    const out = sanitizeParams(["roof"], {
-      roof: { roofType: "Плоская", roofArea: "120", hack: "x", buildingHeight: "Выдумка" },
-      parking: { area: "5" },
+    const out = sanitizeParams(["parking"], {
+      parking: { parkingType: "Открытая", area: "120", hack: "x", frequency: "Выдумка" },
+      removal: { volume: "5" },
     });
-    expect(out).toEqual({ roof: { roofType: "Плоская", roofArea: "120" } });
+    expect(out).toEqual({ parking: { parkingType: "Открытая", area: "120" } });
   });
   it("допускает «не знаю» для площади", () => {
     expect(sanitizeParams(["parking"], { parking: { area: "unknown" } })).toEqual({ parking: { area: "unknown" } });
@@ -60,7 +60,7 @@ describe("sniffImage", () => {
 
 describe("telegram message", () => {
   it("содержит номер, имя, телефон, услугу, адрес и ссылку, и экранирует HTML", () => {
-    const m = buildMessage({ id: "abc", number: 7, name: "<b>Ив</b>", phone: "+79001234567", services: ["roof"], city: "Москва", street: "Тверская, 1" });
+    const m = buildMessage({ id: "abc", number: 7, name: "<b>Ив</b>", phone: "+79001234567", services: ["parking"], city: "Москва", street: "Тверская, 1" });
     expect(m).toContain("№7");
     expect(m).toContain("&lt;b&gt;");
     expect(m).toContain("+7 (900) 123-45-67");

@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
   experimental: { serverActions: { bodySizeLimit: "30mb" } },
+  async redirects() {
+    // Услуга «Очистка крыш» снята: старый адрес ведёт на список услуг
+    return [{ source: "/uslugi/ochistka-krysh", destination: "/uslugi", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
