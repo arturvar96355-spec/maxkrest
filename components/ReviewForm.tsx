@@ -12,6 +12,7 @@ export function ReviewForm() {
   const [serviceKey, setServiceKey] = useState("");
   const [contact, setContact] = useState("");
   const [consent, setConsent] = useState(false);
+  const [consentPublish, setConsentPublish] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -25,12 +26,13 @@ export function ReviewForm() {
     if (author.trim().length < 2) er.author = "Укажите имя";
     if (!rating) er.rating = "Поставьте оценку";
     if (text.trim().length < 20) er.text = "Напишите хотя бы пару предложений (от 20 символов)";
-    if (!consent) er.consent = "Необходимо согласие на обработку данных и публикацию отзыва";
+    if (!consent) er.consent = "Необходимо согласие на обработку персональных данных";
+    if (!consentPublish) er.consentPublish = "Необходимо согласие на публикацию отзыва";
     setErrors(er);
     if (Object.keys(er).length) return;
     setBusy(true);
     try {
-      const r = await fetch("/api/reviews", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ author, rating, text, serviceKey, contact: contact || undefined, consent: true, website, startedAt }) });
+      const r = await fetch("/api/reviews", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ author, rating, text, serviceKey, contact: contact || undefined, consent: true, consentPublish: true, website, startedAt }) });
       const j = await r.json();
       if (r.ok && j.ok) setDone(true);
       else setErrors({ form: j.error ?? "Не удалось отправить отзыв", ...(j.fields ?? {}) });
@@ -97,9 +99,14 @@ export function ReviewForm() {
       <div aria-hidden className="absolute -left-[9999px]"><label>Сайт<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label></div>
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-        <span>Даю <Link href="/soglasie" target="_blank" className="underline">согласие на обработку персональных данных</Link> и на публикацию отзыва на сайте (имя без фамилии).</span>
+        <span>Даю <Link href="/soglasie" target="_blank" className="underline">согласие на обработку персональных данных</Link> и ознакомлен(а) с <Link href="/politika-konfidencialnosti" target="_blank" className="underline">политикой</Link>.</span>
       </label>
       {errors.consent && <p role="alert" className="text-sm text-red-700">{errors.consent}</p>}
+      <label className="flex items-start gap-3 text-sm">
+        <input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={consentPublish} onChange={(e) => setConsentPublish(e.target.checked)} />
+        <span>Даю <Link href="/soglasie-na-publikaciyu" target="_blank" className="underline">согласие на публикацию отзыва</Link> на сайте (имя, оценка, текст; контакт не публикуется).</span>
+      </label>
+      {errors.consentPublish && <p role="alert" className="text-sm text-red-700">{errors.consentPublish}</p>}
       {errors.form && <p role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">{errors.form}</p>}
       <button disabled={busy} className="btn btn-primary w-full disabled:opacity-60">{busy ? "Отправляем…" : "Отправить отзыв"}</button>
     </form>

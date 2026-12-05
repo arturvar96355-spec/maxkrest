@@ -156,6 +156,8 @@ model SiteSettings {
   logoUrl       String?
   phone         String   @default("+7 (991) 959-89-85")
   extraPhones   String[] @default([])
+  /// реквизиты оператора персональных данных (по одному пункту в строке), подставляются в политику и согласие
+  operatorDetails String @default("")
   email         String?
   address       String?
   telegramUrl   String?

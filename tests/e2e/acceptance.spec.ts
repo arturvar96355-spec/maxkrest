@@ -175,7 +175,8 @@ test("отзыв: попадает на модерацию, виден на са
   await page.getByLabel("5 из 5").check({ force: true });
   await page.fill("#rv-author", author);
   await page.fill("#rv-text", "Проверочный отзыв: работу выполнили аккуратно и в срок, всё устроило.");
-  await page.getByRole("checkbox", { name: /согласие/i }).check();
+  await page.getByRole("checkbox", { name: /обработку персональных данных/i }).check();
+  await page.getByRole("checkbox", { name: /публикацию отзыва/i }).check();
   await page.waitForTimeout(4300); // антиспам: минимальное время заполнения
   await page.getByRole("button", { name: "Отправить отзыв" }).click();
   await expect(page.getByRole("status")).toContainText("Спасибо за отзыв");
@@ -218,7 +219,8 @@ test("отзыв: без согласия отправить нельзя", asyn
   await page.fill("#rv-author", "Бот");
   await page.fill("#rv-text", "Автоматический текст отзыва, который должен быть отклонён антиспамом.");
   await page.getByRole("button", { name: "Отправить отзыв" }).click();
-  await expect(page.getByText(/Необходимо согласие/)).toBeVisible();
+  await expect(page.getByText("Необходимо согласие на обработку персональных данных")).toBeVisible();
+  await expect(page.getByText("Необходимо согласие на публикацию отзыва")).toBeVisible();
 });
 
 test("в «Услугах» на главной нет единственной выделенной плитки: синие и белые чередуются", async ({ page }) => {
@@ -228,4 +230,14 @@ test("в «Услугах» на главной нет единственной 
   const dark = tones.filter((c) => c !== "rgb(255, 255, 255)").length;
   expect(dark).toBeGreaterThanOrEqual(3);          // не одна синяя
   expect(dark).toBeLessThanOrEqual(tones.length - 3); // и не все
+});
+
+test("юридические документы: политика, согласие и согласие на публикацию открываются, без пометки «Шаблон»", async ({ page }) => {
+  for (const [url, h1] of [["/politika-konfidencialnosti", "Политика обработки персональных данных"], ["/soglasie", "Согласие на обработку персональных данных"], ["/soglasie-na-publikaciyu", "Согласие на публикацию отзыва"]] as const) {
+    expect((await page.goto(url))?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
+    await expect(page.getByText("Шаблон")).toHaveCount(0);
+    await expect(page.getByText(/нужно согласовать с заказчиком/)).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
+  }
 });

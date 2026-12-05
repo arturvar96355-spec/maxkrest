@@ -78,6 +78,7 @@ export async function saveSettings(fd: FormData) {
     logoText: s(fd, "logoText") || "Снегоуборка",
     phone: s(fd, "phone"),
     extraPhones: lines(s(fd, "extraPhones")),
+    operatorDetails: lines(s(fd, "operatorDetails")).join("\n"),
     email: opt(fd, "email"),
     address: opt(fd, "address"),
     telegramUrl: opt(fd, "telegramUrl"),

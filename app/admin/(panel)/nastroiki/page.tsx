@@ -22,6 +22,7 @@ export default async function Settings() {
         </div>
         <I n="phone" l="Основной телефон" v={s.phone} />
         <div><label className="label" htmlFor="extraPhones">Дополнительные телефоны (по одному в строке)</label><textarea id="extraPhones" name="extraPhones" rows={3} defaultValue={s.extraPhones.join("\n")} className="field" /></div>
+        <div><label className="label" htmlFor="operatorDetails">Реквизиты оператора персональных данных (по одному пункту в строке)</label><textarea id="operatorDetails" name="operatorDetails" rows={5} defaultValue={s.operatorDetails} placeholder={"Полное наименование юридического лица или ФИО ИП\nИНН, ОГРН\nЮридический адрес"} className="field" /><p className="mt-1 text-xs text-slate-500">Показываются в «Политике обработки персональных данных» и в «Согласии». Контакты берутся из полей ниже.</p></div>
         <I n="email" l="E-mail" v={s.email} t="email" />
         <I n="address" l="Адрес" v={s.address} />
         <I n="telegramUrl" l="Ссылка на Telegram (https://t.me/…)" v={s.telegramUrl} />

@@ -9,7 +9,8 @@ export const reviewSchema = z.object({
   text: z.string().trim().min(20, "Напишите хотя бы пару предложений (от 20 символов)").max(1500, "Не больше 1500 символов"),
   serviceKey: z.enum(keys).optional().or(z.literal("")),
   contact: z.string().trim().max(120).optional(),
-  consent: z.literal(true, { message: "Необходимо согласие на обработку данных и публикацию отзыва" }),
+  consent: z.literal(true, { message: "Необходимо согласие на обработку персональных данных" }),
+  consentPublish: z.literal(true, { message: "Необходимо согласие на публикацию отзыва" }),
   website: z.string().max(0).optional(), // honeypot
   startedAt: z.number().int(),
 });

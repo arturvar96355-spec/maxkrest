@@ -133,3 +133,12 @@ body { @apply bg-white text-graphite antialiased; }
 @media (max-width: 639px) { .tiles .tile:nth-child(odd) { --t-bg: var(--color-navy); --t-border: var(--color-navy); --t-title: #fff; --t-text: #cbd5e1; --t-ic-bg: rgba(255,255,255,.1); --t-ic: #fff; --t-link: #fff; } }
 @media (min-width: 640px) and (max-width: 1023px) { .tiles .tile:nth-child(4n+1), .tiles .tile:nth-child(4n) { --t-bg: var(--color-navy); --t-border: var(--color-navy); --t-title: #fff; --t-text: #cbd5e1; --t-ic-bg: rgba(255,255,255,.1); --t-ic: #fff; --t-link: #fff; } }
 @media (min-width: 1024px) { .tiles .tile:nth-child(8n+1), .tiles .tile:nth-child(8n+3), .tiles .tile:nth-child(8n+6), .tiles .tile:nth-child(8n+8) { --t-bg: var(--color-navy); --t-border: var(--color-navy); --t-title: #fff; --t-text: #cbd5e1; --t-ic-bg: rgba(255,255,255,.1); --t-ic: #fff; --t-link: #fff; } }
+
+/* ===== Юридические документы ===== */
+.legal p { margin-top: .75rem; line-height: 1.75; color: #334155; }
+.legal ul, .legal ol { margin-top: .75rem; padding-left: 1.5rem; color: #334155; line-height: 1.7; }
+.legal ul { list-style: disc; }
+.legal ol { list-style: decimal; }
+.legal li + li { margin-top: .4rem; }
+.legal h2 { margin-top: 2.25rem; font-size: 1.25rem; font-weight: 700; color: var(--color-navy); scroll-margin-top: 6rem; }
+.legal a { text-decoration: underline; text-underline-offset: 2px; }

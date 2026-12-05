@@ -86,6 +86,7 @@ export function Footer({ s, services = [] }: { s: SiteSettings; services?: NavSe
           <Link href="/zayavka" className="block py-1">Оставить заявку</Link>
           <Link href="/politika-konfidencialnosti" className="block py-1">Политика конфиденциальности</Link>
           <Link href="/soglasie" className="block py-1">Согласие на обработку данных</Link>
+          <Link href="/soglasie-na-publikaciyu" className="block py-1">Согласие на публикацию отзыва</Link>
         </div>
       </div>
     </footer>
