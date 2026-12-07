@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TrackedLink } from "./TrackedLink";
 import { MobileNav } from "./MobileNav";
 import { HeaderScroll } from "./HeaderScroll";
-import { LogoMark } from "./LogoMark";
+import { BrandLogo } from "./BrandLogo";
 import { ServiceIcon } from "./ServiceIcon";
 import { formatPhone } from "@/lib/phone";
 import type { SiteSettings } from "@prisma/client";
@@ -16,10 +16,9 @@ export function Header({ s, services = [] }: { s: SiteSettings; services?: NavSe
     <header id="site-header" className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md">
       <HeaderScroll />
       <div className="container-x flex min-h-16 items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-2 whitespace-nowrap text-lg font-bold text-navy">
+        <Link href="/" className="flex items-center" aria-label={`${s.companyName}: на главную`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {s.logoUrl ? <img src={s.logoUrl} alt={s.companyName} className="h-9 w-auto" /> : <span aria-hidden className="grid h-10 w-10 place-items-center rounded-lg bg-navy text-white"><LogoMark className="h-7 w-7" /></span>}
-          <span>{s.logoText}</span>
+          {s.logoUrl ? <img src={s.logoUrl} alt={s.companyName} className="h-10 w-auto" /> : <BrandLogo variant="light" className="h-[3.4rem] w-auto" alt={s.companyName} />}
         </Link>
         <nav aria-label="Основная" className="hidden items-center gap-7 whitespace-nowrap text-sm font-medium md:flex">
           <div className="menu-group relative">
@@ -62,7 +61,8 @@ export function Footer({ s, services = [] }: { s: SiteSettings; services?: NavSe
     <footer className="mt-20 bg-graphite pb-20 text-slate-200 md:pb-0">
       <div className="container-x grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-lg font-bold text-white">{s.companyName}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {s.logoUrl ? <img src={s.logoUrl} alt={s.companyName} className="h-12 w-auto" /> : <BrandLogo variant="dark" className="h-24 w-auto" alt={s.companyName} />}
           <p className="mt-2 text-sm">{s.region}</p>
         </div>
         {services.length > 0 && (
